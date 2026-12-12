@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{2em}
+
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on completa del Teorema \#871 de MILO}\\[5pt]
+{\large Exclusi\'on de la franja inicial \texttt{row0} ($615$ pares) en el caso aislado \texttt{T1, k = 1} de $N_3$}\\[8pt]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia --- \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 11 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Esta memoria desarrolla paso a paso, sin omisiones y en aritm\'etica entera exacta, la demostraci\'on del \textbf{Teorema \#871 del \'Indice Maestro de MILO} (\path{CuadradosMagicos3x3.Nivel3.Seccion8_54.AisladoT1K1.row0}), junto con sus cuatro motores estructurales y el Teorema Maestro formalizados en Lean~4.36.0 + Mathlib.
+
+El marco es el problema $9/9$ estrictamente positivo de cuadrados m\'agicos $3\times 3$ de cuadrados perfectos ($+z^2>0$, $z\in\mathbb{Z}_{>0}$, ocho sumas iguales a $3E$, primitividad). Con los niveles $N_1$ ($\omega(E)=1$) y $N_2$ ($\omega(E)=2$) cerrados incondicionalmente, la Secci\'on~8.54 de $N_3$ ($\omega(E)=3$, centros triprimos $E=p^{2a}q^{2b}r^{2c}$) estudia el caso aislado \texttt{T1, k = 1}, cuyo sistema diof\'antico se formula en t\'erminos de $(g,k,L,N)\in\mathbb{N}^4$ con $17\nmid g$ y la cota estructural $(289^2+1)^2\le 4g^2$.
+
+\textbf{Enunciado completo del Teorema \#871 y sus motores estructurales.}
+\begin{enumerate}
+  \item \textbf{Extracto puro (\path{row0}):} para todo $a\in\{0,1,2,3,4\}$ y todo $b\in\{0,\dots,122\}$, poniendo $g=41761+a$ y $k=13908+b$, se cumple la disyunci\'on booleana
+  \[
+    (g\bmod 17 = 0) \lor ((g^2-8k^2)\bmod 289 \neq 0) \lor (\lfloor\sqrt{g^2-9k^2}\rfloor^2 \neq g^2-9k^2) \lor (g^2<9k^2).
+  \]
+  \item \textbf{Motor~1 (\path{identidades_y_cota_inferior_41761_871}):} identidades algebraicas exactas $g^2-8k^2=k^2+L^2=289N$, $g^2-9k^2=L^2$, divisibilidad $289\mid(g^2-8k^2)$ y cota \'optima $(289^2+1)^2\le 4g^2 \implies |g|\ge 41761$.
+  \item \textbf{Motor~2 (\path{exclusion_diofantica_franja_row0_871}):} puente algebraico desde \path{row0} hacia la exclusi\'on diof\'antica incondicional de $k^2+L^2=289N$, $9k^2+L^2=g^2$ con $17\nmid g$ en $[41761,41765]\times[13908,14030]$.
+  \item \textbf{Motor~3 (\path{clasificacion_por_causa_615_pares_871}):} partici\'on exhaustiva $615=0+547+68$ sin supervivientes.
+  \item \textbf{Motor~4 (\path{testigos_frontera_y_necesidad_871}):} testigo de frontera $(41761,13920)$ con $g^2-9k^2=289^2$ y $(g^2-8k^2)\bmod 289=281$, transici\'on en $(41761,13921)$ y contraejemplo al retirar simult\'aneamente las dos restricciones mediante $(17,0,17,1)$.
+\end{enumerate}
+
+\textbf{Delimitaci\'on honesta del alcance.}
+La demostraci\'on cierra incondicionalmente los $615$ pares de la franja inicial \path{row0} en la Secci\'on~8.54 de $N_3$. No cierra globalmente el Nivel~3 ($N_3$) ni resuelve el problema general $9/9$ con $\omega(E)\ge 4$, ambos expl\'icitamente abiertos.
+
+\section*{Paso 1. Identidades algebraicas y cota inferior $|g|\ge 41761$}
+
+Supongamos que $(g,k,L,N)\in\mathbb{Z}^4$ verifica las dos ecuaciones acopladas
+\[
+  k^2+L^2 = 289N, \qquad 9k^2+L^2 = g^2.
+\]
+Restando $8k^2$ a la segunda ecuaci\'on se obtiene directamente
+\[
+  g^2 - 8k^2 = (9k^2 + L^2) - 8k^2 = k^2 + L^2 = 289N.
+\]
+En particular, $289\mid(g^2-8k^2)$, esto es, $(g^2-8k^2)\equiv 0\pmod{289}$. Asimismo, restando $9k^2$ a la segunda ecuaci\'on resulta
+\[
+  g^2 - 9k^2 = L^2 \ge 0,
+\]
+lo que impone tanto la cota geom\'etrica $g^2\ge 9k^2$ como la condici\'on de cuadrado perfecto $g^2-9k^2=L^2$.
+
+Para la cota inferior sobre $|g|$, observamos que $289^2 = 83521$, de modo que
+\[
+  289^2 + 1 = 83522 = 2 \cdot 41761.
+\]
+Si un entero $g\in\mathbb{Z}$ satisface $(289^2+1)^2 \le 4g^2$, supongamos por contradicci\'on que $|g|\le 41760$. Como $|g|\ge 0$ y $|g|^2=g^2$, multiplicando por $4$ se obtiene
+\[
+  4g^2 = 4|g|^2 \le 4\cdot 41760^2 = 4\cdot 1\,743\,897\,600 = 6\,975\,590\,400.
+\]
+Sin embargo,
+\[
+  (289^2+1)^2 = 83522^2 = 6\,975\,924\,484 > 6\,975\,590\,400,
+\]
+en contradicci\'on con $(289^2+1)^2\le 4g^2$. En consecuencia $|g|\ge 41761$, y la cota es \'optima porque $4\cdot 41761^2 = 83522^2 = (289^2+1)^2$.
+
+\section*{Paso 2. Cobertura exacta de la franja \texttt{row0} y evaluaci\'on en el n\'ucleo}
+
+En la parametrizaci\'on de \path{FORMAL_N3/AisladoT1K1_8_54.lean}, la franja inicial \path{row0} recorre $a\in\{0,1,2,3,4\}$ y $b\in\{0,1,\dots,122\}$, correspondiendo biyectivamente a
+\[
+  g = 41761 + a \in [41761, 41765], \qquad k = 13908 + b \in [13908, 14030].
+\]
+El cardinal exacto del rect\'angulo es $5\times 123 = 615$ pares ordenados $(g,k)$. Para cada par $(a,b)$, la funci\'on booleana \path{test (0 + a) b} comprueba:
+\[
+  P(g,k) :\Longleftrightarrow (g\bmod 17 = 0) \lor ((g^2-8k^2)\bmod 289 \neq 0) \lor (\lfloor\sqrt{g^2-9k^2}\rfloor^2 \neq g^2-9k^2) \lor (g^2<9k^2).
+\]
+La declaraci\'on \path{row0} demuestra mediante \texttt{decide +kernel} que $P(41761+a, 13908+b)$ es verdadera para todos los $615$ pares, sin depender de ning\'un axioma (\texttt{0} axiomas en \texttt{\#print axioms}).
+
+\section*{Paso 3. Puente algebraico hacia la exclusi\'on diof\'antica en $\mathbb{N}$}
+
+Sean $g,k,L,N\in\mathbb{N}$ con $41761\le g\le 41765$, $13908\le k\le 14030$, $g\bmod 17\neq 0$, $k^2+L^2=289N$ y $9k^2+L^2=g^2$. Definimos $a = g - 41761$ y $b = k - 13908$. Entonces $a<5$, $b<123$, $41761+a=g$ y $13908+b=k$. Aplicando \path{row0} al par $(a,b)$ obtenemos la disyunci\'on $P(g,k)$, cuyos cuatro casos conducen a contradicci\'on:
+\begin{enumerate}
+  \item \textbf{Caso $g\bmod 17 = 0$:} contradice directamente la hip\'otesis $g\bmod 17\neq 0$.
+  \item \textbf{Caso $(g^2-8k^2)\bmod 289\neq 0$:} de $8k^2+289N = 8k^2+(k^2+L^2) = 9k^2+L^2 = g^2$ se sigue en $\mathbb{N}$ que $g^2-8k^2 = 289N$, por lo que $(g^2-8k^2)\bmod 289 = 0$, contradicci\'on.
+  \item \textbf{Caso $\lfloor\sqrt{g^2-9k^2}\rfloor^2 \neq g^2-9k^2$:} como $9k^2+L^2=g^2$, en $\mathbb{N}$ se tiene $g^2-9k^2 = L^2$, luego $\lfloor\sqrt{g^2-9k^2}\rfloor^2 = \lfloor\sqrt{L^2}\rfloor^2 = L^2 = g^2-9k^2$, contradicci\'on.
+  \item \textbf{Caso $g^2 < 9k^2$:} imposible porque $9k^2 + L^2 = g^2$ implica $9k^2\le g^2$.
+\end{enumerate}
+Queda as\'i demostrado incondicionalmente el Motor~2 (\path{exclusion_diofantica_franja_row0_871}).
+
+\section*{Paso 4. Partici\'on exhaustiva de los $615$ pares por causa de exclusi\'on}
+
+Para analizar con precisi\'on qu\'e mecanismo elimina cada par de la franja, dividimos $41761$ por $17$:
+\[
+  41761 = 17 \cdot 2456 + 9.
+\]
+Por consiguiente, $g\bmod 17 \in \{9,10,11,12,13\}$ para $g\in[41761,41765]$, de modo que exactamente $0$ pares son eliminados por $17\mid g$.
+
+A continuaci\'on calculamos $\lfloor g/3 \rfloor$ para cada fila de la franja:
+\begin{itemize}
+  \item Para $g=41761$: $3\cdot 13920 = 41760 < 41761 < 41763 = 3\cdot 13921$, luego $g^2\ge 9k^2 \iff 13908\le k\le 13920$ ($13$ pares admisibles y $110$ pares con $g^2<9k^2$).
+  \item Para $g=41762$: $3\cdot 13920 = 41760 < 41762 < 41763 = 3\cdot 13921$, luego $13$ pares admisibles y $110$ con $g^2<9k^2$.
+  \item Para $g\in\{41763,41764,41765\}$: $3\cdot 13921 = 41763 \le g < 41766 = 3\cdot 13922$, luego $g^2\ge 9k^2 \iff 13908\le k\le 13921$ ($14$ pares admisibles y $109$ pares con $g^2<9k^2$ en cada fila).
+\end{itemize}
+Sumando las cinco filas se obtiene el conteo exacto:
+\begin{align*}
+  \text{Pares con } g^2<9k^2 &: 110+110+109+109+109 = 547, \\
+  \text{Pares con } g^2\ge 9k^2 &: 13+13+14+14+14 = 68.
+\end{align*}
+En cada uno de los $68$ pares con $g^2\ge 9k^2$, la evaluaci\'on aritm\'etica exacta (tanto en SymPy como en Lean~4 mediante \path{clasificacion_por_causa_615_pares_871}) comprueba que $(g^2-8k^2)\bmod 289\neq 0$. Por ello $68/68$ pares quedan eliminados por el filtro m\'odulo $289$ y $0$ pares sobreviven.
+
+\begin{table}[h]
+\centering
+\caption{Desglose exacto por fila $g\in[41761,41765]$ en la franja \texttt{row0} ($123$ valores de $k$ por fila).}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$g$ & $g\bmod 17$ & $k$ con $g^2\ge 9k^2$ & Pares $g^2<9k^2$ & Pares $289\nmid(g^2-8k^2)$ & Superv. \\
+\hline
+$41761$ & $9$  & $13908\text{--}13920$ & $110$ & $13$ & $0$ \\
+$41762$ & $10$ & $13908\text{--}13920$ & $110$ & $13$ & $0$ \\
+$41763$ & $11$ & $13908\text{--}13921$ & $109$ & $14$ & $0$ \\
+$41764$ & $12$ & $13908\text{--}13921$ & $109$ & $14$ & $0$ \\
+$41765$ & $13$ & $13908\text{--}13921$ & $109$ & $14$ & $0$ \\
+\hline
+\textbf{Total} & $0$ m\'ult. de $17$ & $68$ admisibles & $\mathbf{547}$ & $\mathbf{68}$ & $\mathbf{0}$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\section*{Paso 5. Testigo de frontera $(41761,13920)$ y contraejemplo al retirar ambas restricciones}
+
+El par $(g,k)=(41761,13920)$ pertenece al borde geom\'etrico de la primera fila y satisface:
+\begin{align*}
+  41761^2 &= 1\,743\,981\,121, \\
+  9\cdot 13920^2 &= 9\cdot 193\,766\,400 = 1\,743\,897\,600, \\
+  41761^2 - 9\cdot 13920^2 &= 83\,521 = 289^2.
+\end{align*}
+Este testigo demuestra que la ecuaci\'on $9k^2+L^2=g^2$ s\'i admite una soluci\'on entera exacta dentro de \path{row0} con $L=289$ y $41761\bmod 17 = 9\neq 0$. Sin embargo, evaluando la primera ecuaci\'on m\'odulo $289$:
+\[
+  41761^2 - 8\cdot 13920^2 = 1\,743\,981\,121 - 1\,550\,131\,200 = 193\,849\,921 = 289\cdot 670\,760 + 281,
+\]
+es decir, $(41761^2-8\cdot 13920^2)\bmod 289 = 281 \neq 0$. Por consiguiente, el filtro modular $289\mid(g^2-8k^2)$ es estrictamente indispensable para descartar este par.
+
+En el paso siguiente $(41761,13921)$ se verifica $41761^2 = 1\,743\,981\,121 < 1\,744\,148\,169 = 9\cdot 13921^2$, confirmando el corte geom\'etrico exacto. Finalmente, como contraejemplo al retirar simult\'aneamente las dos restricciones, el sistema admite la soluci\'on $(g,k,L,N)=(17,0,17,1)$ (con $0^2+17^2=289\cdot 1$ y $9\cdot 0^2+17^2=17^2$), que incumple tanto $17\nmid g$ como $g\ge 41761$. Todo ello est\'a certificado en el Motor~4 (\path{testigos_frontera_y_necesidad_871}).
+
+\section*{Paso 6. Correspondencia formal en Lean~4.36.0 y alcance honesto}
+
+Los dos archivos Lean del paquete fueron compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{lean -j 1}) bajo Lean~4.36.0 y Mathlib en el commit indicado, obteniendo \texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx} y \texttt{0 native\_decide}:
+\begin{itemize}
+  \item Extracto puro: {\small\path{Teorema871FranjaRow0AisladoT1K1.lean}}
+  \item Objetivo verificado: {\small\path{Teorema871FranjaRow0AisladoT1K1Verificado.lean}}
+  \item Commit de Mathlib: {\small\path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}}
+\end{itemize}
+
+Las seis declaraciones auditadas con \texttt{\#print axioms} dependen \'unicamente de axiomas est\'andar:
+\begin{itemize}
+  \item {\small\path{row0}}: ninguno ($0$ axiomas).
+  \item {\small\path{clasificacion_por_causa_615_pares_871}}: \texttt{[propext]}.
+  \item {\small\path{identidades_y_cota_inferior_41761_871}}: \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item {\small\path{exclusion_diofantica_franja_row0_871}}: \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item {\small\path{testigos_frontera_y_necesidad_871}}: \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item {\small\path{teorema_871_maestro_franja_row0_aislado_t1_k1}}:\\
+  \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{itemize}
+
+\textbf{Cierre de alcance:} la verificaci\'on formal cubre de manera completa e incondicional los $615$ pares de la franja \path{row0} en la Secci\'on~8.54 de $N_3$. El cierre global de $N_3$ y el problema general $9/9$ para centros con $\omega(E)\ge 4$ permanecen expl\'icitamente abiertos.
+
+\end{document}

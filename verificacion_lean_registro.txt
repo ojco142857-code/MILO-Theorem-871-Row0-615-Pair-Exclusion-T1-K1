@@ -1,0 +1,27 @@
+=== TEOREMA #871 DE MILO — EXCLUSION DE LA FRANJA INICIAL row0 (615 PARES) EN AISLADO T1, k = 1 (row0) ===
+LEAN_VERSION: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+MATHLIB_REV: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+SORRY_PURO: 0
+SORRY_VERIFICADO: 0
+NATIVE_DECIDE_TOTAL: /tmp/build_teorema871/Teorema871FranjaRow0AisladoT1K1.lean:0
+/tmp/build_teorema871/Teorema871FranjaRow0AisladoT1K1Verificado.lean:0
+=== PASO 1: COMPILACION SERIAL EXTRACTO PURO (LEAN_NUM_THREADS=1, -j 1) ===
+'CuadradosMagicos3x3.Nivel3.Seccion8_54.AisladoT1K1.row0' does not depend on any axioms
+EXIT_CODE_PURO: 0
+=== PASO 2: COMPILACION SERIAL OBJETIVO VERIFICADO (LEAN_NUM_THREADS=1, -j 1) ===
+'CuadradosMagicos3x3.Nivel3.Seccion8_54.AisladoT1K1.row0' does not depend on any axioms
+'CuadradosMagicos3x3.Nivel3.Seccion8_54.AisladoT1K1.identidades_y_cota_inferior_41761_871' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_54.AisladoT1K1.exclusion_diofantica_franja_row0_871' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_54.AisladoT1K1.clasificacion_por_causa_615_pares_871' depends on axioms: [propext]
+'CuadradosMagicos3x3.Nivel3.Seccion8_54.AisladoT1K1.testigos_frontera_y_necesidad_871' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_54.AisladoT1K1.teorema_871_maestro_franja_row0_aislado_t1_k1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_VERIFICADO: 0
+LEAN_ACTIVOS_FIN: 0

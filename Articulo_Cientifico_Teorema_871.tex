@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{2em}
+
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Exclusi\'on incondicional de la franja inicial \texttt{row0} ($615$ pares) en el caso aislado \texttt{T1, k = 1} de $N_3$}\\[6pt]
+{\large Teorema \#871 del \'Indice Maestro de MILO (\path{row0})}\\[8pt]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia --- \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 11 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+En el problema abierto de los cuadrados m\'agicos $3\times 3$ de cuadrados perfectos estrictamente positivos ($+z^2>0$, $z\in\mathbb{Z}_{>0}$, ocho sumas m\'agicas, primitividad), la rama de centros triprimos $E=p^{2a}q^{2b}r^{2c}$ (Nivel~3, $N_3$) presenta el caso aislado \texttt{T1, k = 1} (Secci\'on~8.54), reducido al sistema diof\'antico $k^2+L^2=289N$, $9k^2+L^2=g^2$ con $17\nmid g$ y $(289^2+1)^2\le 4g^2$. Se demuestra y certifica formalmente en Lean~4.36.0 + Mathlib el Teorema~\#871 (\path{row0}): la cota entera \'optima $|g|\ge 41761$ y la inexistencia incondicional de soluciones en toda la franja inicial $[41761,41765]\times[13908,14030]$ ($5\times 123=615$ pares). Se establece la partici\'on exacta $615=547+68$ ($0$ pares por $17\mid g$, $547$ por el corte geom\'etrico $g^2<9k^2$ y $68/68$ por el filtro modular $289\nmid(g^2-8k^2)$), junto con el testigo de frontera $(41761,13920)$ donde $g^2-9k^2=289^2$ pero $(g^2-8k^2)\bmod 289=281\neq 0$.
+\end{abstract}
+
+\textbf{Palabras clave:} cuadrado m\'agico de cuadrados $3\times 3$; Nivel~3 ($N_3$); caso aislado \texttt{T1, k = 1}; filtro m\'odulo $289$; verificaci\'on formal en Lean~4.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema cl\'asico del cuadrado m\'agico $3\times 3$ de cuadrados perfectos (planteado por Lucas y estudiado sistem\'aticamente en la literatura contempor\'anea por Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome--Yamagishi~\cite{RomeYamagishi2023} y Auel--Singer~\cite{AuelSinger2025}) pregunta si existe una matriz $3\times 3$ de nueve cuadrados perfectos enteros positivos distintos $+z^2>0$ ($z\in\mathbb{Z}_{>0}$, sin factor com\'un global) cuyas tres filas, tres columnas y dos diagonales sumen todas $3E$.
+
+En el sistema de investigaci\'on MILO, la jerarqu\'ia se organiza por el n\'umero $\omega(E)$ de primos distintos que dividen al centro $E$. Los niveles $N_1$ ($\omega(E)=1$) y $N_2$ ($\omega(E)=2$) est\'an cerrados de manera incondicional y formalizados en Lean~4. El Nivel~3 ($N_3$: centros triprimos $E=p^{2a}q^{2b}r^{2c}$) se encuentra en proceso de cierre modular y diof\'antico. Dentro de $N_3$, la Secci\'on~8.54 trata el bloque aislado \texttt{T1, k = 1} (\path{FORMAL_N3/AisladoT1K1_8_54.lean}), donde las soluciones candidatas quedan confinadas a un rect\'angulo finito de pares $(g,k)$ dividido en franjas horizontales de cinco valores consecutivos de $g$. El Teorema~\#871 (\path{row0}) certifica la primera de esas franjas.
+
+\textbf{Teorema \#871 de MILO (\path{row0}, con extensi\'on estructural).}
+\textit{Sean $g,k,L,N\in\mathbb{N}$ tales que $41761\le g\le 41765$, $13908\le k\le 14030$ y $17\nmid g$. Entonces el sistema diof\'antico}
+\[
+  k^2+L^2 = 289N, \qquad 9k^2+L^2 = g^2
+\]
+\textit{no admite ninguna soluci\'on. M\'as a\'un, para todo $g\in\mathbb{Z}$ con $(289^2+1)^2\le 4g^2$ se verifica $|g|\ge 41761$, y los $5\times 123=615$ pares $(g,k)$ de la franja se particionan exactamente en $0$ pares con $17\mid g$, $547$ pares con $g^2<9k^2$ y $68$ pares con $g^2\ge 9k^2$ y $289\nmid(g^2-8k^2)$, sin supervivientes.}
+
+\textbf{Delimitaci\'on honesta del alcance.}
+Este trabajo cierra incondicionalmente los $615$ pares de la franja inicial \path{row0} ($g\in[41761,41765]$, $k\in[13908,14030]$) en el bloque \texttt{AisladoT1K1} de la Secci\'on~8.54 de $N_3$, y establece la cota \'optima $|g|\ge 41761$ y la necesidad del filtro m\'odulo $289$. No cierra por s\'i solo las dem\'as franjas de $N_3$, ni el cierre global de $N_3$, ni el problema general $9/9$ para centros con $\omega(E)\ge 4$, los cuales permanecen expl\'icitamente abiertos.
+
+\section{Reducci\'on diof\'antica y cota inferior \'optima $|g|\ge 41761$}
+
+Partiendo del sistema diof\'antico en $\mathbb{Z}$
+\begin{equation}\label{eq:sistema}
+  k^2+L^2 = 289N, \qquad 9k^2+L^2 = g^2,
+\end{equation}
+se obtienen dos identidades polin\'omicas inmediatas (Motor~1, \path{identidades_y_cota_inferior_41761_871}):
+\begin{align}
+  g^2 - 8k^2 &= (9k^2+L^2) - 8k^2 = k^2+L^2 = 289N, \label{eq:mod289}\\
+  g^2 - 9k^2 &= L^2. \label{eq:cuadrado}
+\end{align}
+La identidad~\eqref{eq:mod289} fuerza la congruencia exacta $289\mid(g^2-8k^2)$, mientras que~\eqref{eq:cuadrado} exige simult\'aneamente la desigualdad geom\'etrica $g^2\ge 9k^2$ y que $g^2-9k^2$ sea un cuadrado perfecto en $\mathbb{N}$.
+
+Por otro lado, la desigualdad estructural del caso aislado \texttt{T1, k = 1},
+\[
+  (289^2 + 1)^2 \le 4g^2,
+\]
+equivale a $83522^2 \le (2|g|)^2$, pues $289^2+1 = 83521+1 = 83522 = 2\cdot 41761$. Si fuera $|g|\le 41760$, entonces $4g^2\le 4\cdot 41760^2 = 6\,975\,590\,400 < 6\,975\,924\,484 = 83522^2$, contradicci\'on. Por tanto $|g|\ge 41761$, lo que fija exactamente el borde inferior de la franja \path{row0}.
+
+\section{Partici\'on exacta de los $615$ pares y necesidad del filtro m\'odulo $289$}
+
+Para cada desplazamiento $a\in\{0,1,2,3,4\}$ y $b\in\{0,1,\dots,122\}$, se definen $g=41761+a$ y $k=13908+b$. El predicado booleano \path{test} del Teorema~\#871 eval\'ua la disyunci\'on de cuatro condiciones suficientes de exclusi\'on:
+\[
+  17\mid g \quad\lor\quad 289\nmid(g^2-8k^2) \quad\lor\quad \lfloor\sqrt{g^2-9k^2}\rfloor^2 \neq g^2-9k^2 \quad\lor\quad g^2<9k^2.
+\]
+El Motor~2 (\path{exclusion_diofantica_franja_row0_871}) demuestra que si existiera una tupla $(g,k,L,N)\in\mathbb{N}^4$ en la franja satisfaciendo~\eqref{eq:sistema} y $17\nmid g$, entonces las cuatro ramas de \path{test} quedar\'ian refutadas simult\'aneamente, produciendo \texttt{False}.
+
+El Motor~3 (\path{clasificacion_por_causa_615_pares_871}) refina la cobertura certificando qu\'e filtro act\'ua en cada uno de los $5\times 123=615$ pares. Los cinco valores de $g$ satisfacen
+\[
+  41761\equiv 9,\quad 41762\equiv 10,\quad 41763\equiv 11,\quad 41764\equiv 12,\quad 41765\equiv 13 \pmod{17},
+\]
+por lo que ninguno es m\'ultiplo de $17$. Como $g/3\in[13920.33, 13921.67]$, los pares con $g^2\ge 9k^2$ son exactamente $k\in[13908,13920]$ ($13$ valores) para $g\in\{41761,41762\}$, y $k\in[13908,13921]$ ($14$ valores) para $g\in\{41763,41764,41765\}$, sumando $2\cdot 13+3\cdot 14 = 68$ pares geom\'etricamente admisibles y $615-68=547$ pares con $g^2<9k^2$. Todos los $68$ pares admisibles incumplen $289\mid(g^2-8k^2)$.
+
+\begin{table}[h]
+\centering
+\caption{Partici\'on exhaustiva verificada de los $615$ pares $(g,k)$ de la franja \texttt{row0}.}
+\begin{tabular}{|p{6.5cm}|p{3.6cm}|p{4.4cm}|}
+\hline
+\textbf{Criterio de exclusi\'on} & \textbf{Cantidad de pares} & \textbf{Observaci\'on aritm\'etica} \\
+\hline
+M\'ultiplo de $17$ ($g\equiv 0\pmod{17}$) & $0$ & $g\bmod 17\in\{9,10,11,12,13\}$ \\
+Corte geom\'etrico ($g^2<9k^2$) & $547$ & $k\ge 13921$ o $k\ge 13922$ \\
+Filtro modular ($g^2\ge 9k^2$ y $289\nmid(g^2-8k^2)$) & $68$ & $13+13+14+14+14=68$ \\
+Supervivientes al filtro m\'odulo $289$ & $0$ & Ning\'un par llega a \texttt{Nat.sqrt} \\
+\hline
+\textbf{Total en la franja \texttt{row0}} & $\mathbf{615}$ & $5\times 123=547+68$ \\
+\hline
+\end{tabular}
+\end{table}
+
+El Motor~4 (\path{testigos_frontera_y_necesidad_871}) demuestra que el filtro m\'odulo $289$ no es redundante y exhibe un contraejemplo al retirar simult\'aneamente las dos restricciones:
+\begin{itemize}
+  \item \textbf{Testigo de frontera $(41761,13920)$:} cumple $41761^2 - 9\cdot 13920^2 = 83521 = 289^2$ (un cuadrado perfecto exacto con $L=289$) y $41761\bmod 17 = 9\neq 0$. Por tanto supera el corte geom\'etrico y la prueba de cuadrado perfecto, pero $(41761^2-8\cdot 13920^2)\bmod 289 = 281\neq 0$, quedando excluido \'unicamente por el filtro m\'odulo $289$.
+  \item \textbf{Transici\'on geom\'etrica inmediata:} en el par adyacente $(41761,13921)$ ya se cumple $41761^2 = 1\,743\,981\,121 < 1\,744\,148\,169 = 9\cdot 13921^2$.
+  \item \textbf{Contraejemplo al retirar simult\'aneamente las dos restricciones:} el sistema~\eqref{eq:sistema} admite la soluci\'on $(g,k,L,N)=(17,0,17,1)$ (con $0^2+17^2=289\cdot 1$ y $9\cdot 0^2+17^2=17^2$), que incumple tanto $17\nmid g$ como $g\ge 41761$.
+\end{itemize}
+
+\section{Verificaci\'on formal en Lean~4.36.0 + Mathlib}
+
+Los dos m\'odulos Lean del paquete se compilaron en serie (\path{LEAN_NUM_THREADS=1}, \path{lean -j 1}) con Lean~4.36.0 y configuraci\'on sincronizada en \path{lakefile.lean} y \path{lake-manifest.json}:
+\begin{itemize}
+  \item Paquete Lake: {\small\path{Teorema871FranjaRow0AisladoT1K1}}
+  \item Commit de Mathlib: {\small\path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}}
+\end{itemize}
+Ambos m\'odulos concluyeron con \texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, \texttt{0 native\_decide} y cero procesos Lean activos al finalizar.
+
+\begin{table}[h]
+\centering
+\caption{Correspondencia formal y auditor\'ia \texttt{\#print axioms} en Lean~4.36.0 + Mathlib.}
+\begin{tabular}{|p{6.2cm}|p{4.4cm}|p{4.1cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{\texttt{\#print axioms}} \\
+\hline
+{\footnotesize\path{row0}} & Certificado booleano de los $615$ pares (\texttt{decide +kernel}) & Ninguno ($0$ axiomas) \\
+{\footnotesize\texttt{identidades\_y\_cota\_inferior\_41761\_871}} & Identidades $g^2-8k^2=289N$, $g^2-9k^2=L^2$ y $|g|\ge 41761$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+{\footnotesize\texttt{exclusion\_diofantica\_franja\_row0\_871}} & Exclusi\'on diof\'antica incondicional en $\mathbb{N}$ ($615$ pares) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+{\footnotesize\texttt{clasificacion\_por\_causa\_615\_pares\_871}} & Partici\'on exacta $615=547+68$ y $0$ supervivientes & \texttt{propext} \\
+{\footnotesize\texttt{testigos\_frontera\_y\_necesidad\_871}} & Testigo $(41761,13920)$, corte en $13921$ y soluci\'on $(17,0,17,1)$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+{\footnotesize\texttt{teorema\_871\_maestro\_}}\allowbreak{\footnotesize\texttt{franja\_row0\_aislado\_t1\_k1}} & Conjunci\'on formal de \path{row0}, $|g|\ge 41761$, exclusi\'on y $615=547+68$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019} J.~Cain, \emph{Gaussian integers and magic squares of squares}, manuscrito de investigaci\'on, 2019.
+\bibitem{RomeYamagishi2023} N.~Rome y S.~Yamagishi, \emph{On the existence of magic squares of squares}, preprint arXiv:2306.03891, 2023.
+\bibitem{AuelSinger2025} A.~Auel y M.~Singer, \emph{Geometric obstructions to $3\times 3$ magic squares of squares}, 2025.
+\bibitem{MILO854} G.~A.~Rojas Avil\'es, \emph{M\'odulo interno MILO \path{FORMAL_N3/AisladoT1K1_8_54.lean}}, l\'ineas 42--43 (Secci\'on~8.54, Nivel~3), 2026.
+\bibitem{Dem871} G.~A.~Rojas Avil\'es, \emph{Demostraci\'on completa del Teorema \#871 de MILO (\path{row0})}, documento adjunto en este paquete, 2026.
+\end{thebibliography}
+
+\end{document}

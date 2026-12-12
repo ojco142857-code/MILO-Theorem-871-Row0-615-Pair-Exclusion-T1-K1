@@ -1,0 +1,54 @@
+================================================================================
+VERIFICACION FINAL EN LEAN 4.36.0 + MATHLIB — TEOREMA #871 DE MILO
+================================================================================
+Fecha local (Honda, Tolima, Colombia): 2026-12-11
+Autor: Guillermo Antonio Rojas Avilés (MILO — https://cuadradosmagicos3x3.com/)
+Teorema del Índice Maestro: #871 (CuadradosMagicos3x3.Nivel3.Seccion8_54.AisladoT1K1.row0)
+Fuente interna: FORMAL_N3/AisladoT1K1_8_54.lean (líneas 42–43)
+Sección: 8.54 (Nivel 3 / N3, caso aislado T1, k = 1, franja inicial row0)
+
+1. CONFIGURACION REPRODUCIBLE
+   - lean-toolchain : leanprover/lean4:v4.36.0
+   - Lean compiler  : Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+   - Paquete Lake   : «Teorema871FranjaRow0AisladoT1K1»
+   - Mathlib rev    : fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (sincronizado en lakefile.lean y lake-manifest.json)
+   - Ejecución      : serial estricta (LEAN_NUM_THREADS=1, lean -j 1, máx. 2 núcleos)
+   - Procesos Lean activos al cierre: 0
+
+2. RESULTADO DE COMPILACION
+   - Extracto puro (Teorema871FranjaRow0AisladoT1K1.lean)             : EXIT_CODE = 0
+   - Objetivo verificado (Teorema871FranjaRow0AisladoT1K1Verificado.lean): EXIT_CODE = 0
+   - Conteo de `sorry` en ambos archivos                              : 0
+   - Conteo de `sorryAx` en #print axioms                             : 0
+   - Conteo de `native_decide` en ambos archivos                      : 0
+
+3. AUDITORIA EXACTA DE #print axioms (6 DECLARACIONES)
+   [1] row0
+       -> does not depend on any axioms (0 axiomas)
+   [2] identidades_y_cota_inferior_41761_871
+       -> [propext, Classical.choice, Quot.sound]
+   [3] exclusion_diofantica_franja_row0_871
+       -> [propext, Classical.choice, Quot.sound]
+   [4] clasificacion_por_causa_615_pares_871
+       -> [propext]
+   [5] testigos_frontera_y_necesidad_871
+       -> [propext, Classical.choice, Quot.sound]
+   [6] teorema_871_maestro_franja_row0_aislado_t1_k1
+       -> [propext, Classical.choice, Quot.sound]
+
+4. COBERTURA Y ALCANCE HONESTO
+   - Cierra incondicionalmente los 5 × 123 = 615 pares (g, k) con 41761 ≤ g ≤ 41765
+     y 13908 ≤ k ≤ 14030 en el sistema diofántico k² + L² = 289 N, 9 k² + L² = g²
+     con 17 ∤ g, dentro del caso aislado T1, k = 1 de N3 (Sección 8.54).
+   - Partición exacta verificada en kernel Lean 4 y Python/SymPy:
+       * g % 17 = 0                 :   0 pares (41761..41765 ≡ 9, 10, 11, 12, 13 mod 17)
+       * g² < 9 k²                  : 547 pares
+       * g² ≥ 9 k² y 289 ∤ (g²-8k²) :  68 pares (100% de los 68 pares geométricamente admisibles)
+       * Supervivientes             :   0 pares
+   - Testigo de frontera: (g, k) = (41761, 13920) cumple g² - 9 k² = 83521 = 289² (L = 289)
+     y 41761 % 17 = 9 ≠ 0, pero (g² - 8 k²) % 289 = 281 ≠ 0.
+   - NO cierra globalmente N3 ni resuelve el problema general 9/9 (ω(E) ≥ 4), que permanecen
+     explícitamente abiertos.
+
+ESTADO FINAL: VERIFICADO Y APROBADO (0 errores, 0 sorry, 0 sorryAx, solo axiomas estándar).
+================================================================================
